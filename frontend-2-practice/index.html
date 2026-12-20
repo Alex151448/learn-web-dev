@@ -1,14 +1,155 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
-    </div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выбор даты и времени — Острый угол</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header__inner">
+        <a href="#" class="header__logo">Острый угол</a>
+        <nav class="header__nav">
+          <a href="#" class="header__link">Услуги</a>
+          <a href="#" class="header__link">Мастера</a>
+          <a href="#" class="header__link">Отзывы</a>
+        </nav>
+        <a href="#" class="header__book-btn">Записаться</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">
+        <!-- Прогресс -->
+        <div class="progress">
+          <div class="progress__bar">
+            <div class="progress__fill" style="width: 60%;"></div>
+          </div>
+          <p class="progress__text">Шаг 3 из 5 — Выбор даты и времени</p>
+        </div>
+
+        <!-- Заголовок и возврат -->
+        <div class="page-header">
+          <a href="#" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Назад
+          </a>
+          <h1 class="page-title">Выберите дату и время</h1>
+        </div>
+
+        <!-- Краткая информация о выборе -->
+        <div class="summary-card">
+          <div class="summary-card__item">
+            <span class="summary-card__label">Мастер</span>
+            <span class="summary-card__value">Алексей</span>
+          </div>
+          <div class="summary-card__divider"></div>
+          <div class="summary-card__item">
+            <span class="summary-card__label">Услуга</span>
+            <span class="summary-card__value">Мужская стрижка · 45 мин</span>
+          </div>
+          <div class="summary-card__divider"></div>
+          <div class="summary-card__item">
+            <span class="summary-card__label">Цена</span>
+            <span class="summary-card__value summary-card__value--accent">1 800 ₽</span>
+          </div>
+        </div>
+
+        <!-- Основной контент: календарь + слоты -->
+        <div class="booking-layout">
+          <!-- Календарь -->
+          <section class="calendar-section">
+            <div class="calendar">
+              <div class="calendar__header">
+                <button class="calendar__nav-btn" id="prev-month" type="button" aria-label="Предыдущий месяц">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <h2 class="calendar__month" id="calendar-month">Декабрь 2026</h2>
+                <button class="calendar__nav-btn" id="next-month" type="button" aria-label="Следующий месяц">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                    <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="calendar__weekdays">
+                <span>Пн</span>
+                <span>Вт</span>
+                <span>Ср</span>
+                <span>Чт</span>
+                <span>Пт</span>
+                <span>Сб</span>
+                <span>Вс</span>
+              </div>
+
+              <!-- Дни рендерятся через JS -->
+              <div class="calendar__days" id="calendar-days"></div>
+            </div>
+          </section>
+
+          <!-- Слоты времени -->
+          <section class="slots-section">
+            <h2 class="slots-section__title" id="slots-title">Свободное время</h2>
+            <p class="slots-section__hint">Выберите удобный слот</p>
+
+            <!-- Слоты рендерятся через JS -->
+            <div class="slots-grid" id="slots-grid"></div>
+
+            <div class="slots-legend">
+              <span class="slots-legend__item">
+                <span class="slots-legend__dot slots-legend__dot--free"></span>
+                Свободно
+              </span>
+              <span class="slots-legend__item">
+                <span class="slots-legend__dot slots-legend__dot--busy"></span>
+                Занято
+              </span>
+              <span class="slots-legend__item">
+                <span class="slots-legend__dot slots-legend__dot--selected"></span>
+                Выбрано
+              </span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Нижняя панель выбранной даты и времени -->
+        <div class="selection-bar" id="selection-bar">
+          <div class="selection-bar__info">
+            <span class="selection-bar__label">Выбрано:</span>
+            <span class="selection-bar__value" id="selection-text">—</span>
+          </div>
+          <button class="btn btn--primary" id="next-btn" type="button" disabled>
+            Далее
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__copy">© 2026 Барбершоп «Острый угол». Все права защищены.</p>
+        <div class="footer__links">
+          <a href="#" class="footer__link">Политика конфиденциальности</a>
+          <a href="#" class="footer__link">Контакты</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
